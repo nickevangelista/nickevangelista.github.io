@@ -1,0 +1,72 @@
+---
+import rock from '../assets/ascii/rock.txt?raw';
+import edge from '../assets/ascii/edge.txt?raw';
+import snow from '../assets/ascii/snow.txt?raw';
+import path from '../assets/ascii/path.txt?raw';
+import { hero } from '../data/profile';
+---
+
+<div class="mountain-wrap" role="img" aria-label={hero.mountainAriaLabel}>
+  <div class="mountain-stack">
+    <pre aria-hidden="true" class="mountain-layer layer-rock">{rock}</pre>
+    <pre aria-hidden="true" class="mountain-layer layer-edge">{edge}</pre>
+    <pre aria-hidden="true" class="mountain-layer layer-snow">{snow}</pre>
+    <pre aria-hidden="true" class="mountain-layer layer-path">{path}</pre>
+  </div>
+</div>
+
+<style>
+  .mountain-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    padding: 0 24px;
+    overflow: hidden;
+  }
+
+  .mountain-stack {
+    display: grid;
+    font-size: clamp(5px, 0.88vw, 12.5px);
+    line-height: 1.18;
+  }
+
+  .mountain-layer {
+    margin: 0;
+    font-family: var(--font-mono);
+    white-space: pre;
+    grid-area: 1 / 1;
+  }
+
+  .layer-rock {
+    color: var(--ascii-rock);
+  }
+
+  .layer-edge {
+    color: var(--ascii-edge);
+  }
+
+  .layer-snow {
+    color: var(--ascii-snow);
+  }
+
+  .layer-path {
+    color: var(--ascii-path);
+    font-weight: 500;
+  }
+
+  @media (max-width: 767px) {
+    .mountain-wrap {
+      display: block;
+      padding: 0;
+    }
+
+    .mountain-stack {
+      width: max-content;
+      position: relative;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: clamp(6px, 1.85vw, 12px);
+    }
+  }
+</style>

@@ -1,0 +1,285 @@
+---
+import { journey } from '../data/profile';
+
+const legendItems = journey.legend.split(/\s{2,}/);
+---
+
+<section id={journey.id} class="section-border">
+  <div class="container journey-inner">
+    <div class="journey-header">
+      <p class="camp-label">{journey.camp}</p>
+      <h2 class="journey-heading">{journey.heading}</h2>
+      <p class="journey-legend">
+        {legendItems.map((item, index) => (
+          <>
+            <span class="journey-legend-item">{item}</span>
+            {index < legendItems.length - 1 && ' '}
+          </>
+        ))}
+      </p>
+    </div>
+
+    <div class="timeline-columns" aria-hidden="true">
+      <span class="timeline-col-left">{journey.leftColumn}</span>
+      <span></span>
+      <span>{journey.rightColumn}</span>
+    </div>
+
+    <ol class="timeline-list">
+      {journey.steps.map((step) => (
+        <li class="timeline-row" data-side={step.side}>
+          <div class="timeline-axis" aria-hidden="true">
+            <span class="timeline-line"></span>
+            <span class="timeline-node">{step.glyph}</span>
+          </div>
+          <div class="timeline-entry">
+            <p class="entry-meta">
+              {step.date} · {step.kind}
+            </p>
+            <h3 class="entry-title">{step.title}</h3>
+            <p class="entry-place">{step.place}</p>
+            <p class="entry-line">{step.line}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="timeline-next">
+      <span class="next-dash" aria-hidden="true"></span>
+      <span class="next-dots" aria-hidden="true">{journey.next.dots}</span>
+      <p class="next-label">{journey.next.label}</p>
+      <p class="next-headline">{journey.next.headline}</p>
+      <p class="next-subline">{journey.next.subline}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .journey-inner {
+    padding-top: 104px;
+    padding-bottom: 112px;
+  }
+
+  .journey-header {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .journey-heading {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(40px, 4.6vw, 60px);
+    color: var(--text-heading);
+  }
+
+  .journey-legend {
+    margin: 22px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 26px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+  }
+
+  .journey-legend-item {
+    white-space: nowrap;
+  }
+
+  .timeline-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--text-muted);
+    padding-bottom: 20px;
+  }
+
+  .timeline-col-left {
+    text-align: right;
+  }
+
+  .timeline-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr);
+  }
+
+  .timeline-axis {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .timeline-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background: var(--line-timeline);
+  }
+
+  .timeline-node {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    border: 1px solid var(--line-node);
+    font-size: 16px;
+    color: var(--text-bright);
+  }
+
+  .timeline-entry {
+    grid-row: 1;
+    padding: 4px 0 64px;
+    min-width: 0;
+  }
+
+  .timeline-row[data-side='left'] .timeline-entry {
+    grid-column: 1;
+    text-align: right;
+  }
+
+  .timeline-row[data-side='right'] .timeline-entry {
+    grid-column: 3;
+    text-align: left;
+  }
+
+  .entry-meta {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+  }
+
+  .entry-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.15;
+    color: var(--text-heading);
+  }
+
+  .entry-place {
+    margin: 6px 0 0;
+    font-size: 15px;
+    color: var(--text-strong);
+  }
+
+  .entry-line {
+    margin: 10px 0 0;
+    max-width: 420px;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .timeline-row[data-side='left'] .entry-line {
+    margin-left: auto;
+  }
+
+  .timeline-next {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .next-dash {
+    width: 0;
+    height: 96px;
+    border-left: 1px dashed var(--line-node);
+  }
+
+  .next-dots {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--text-bright);
+    margin: 14px 0;
+  }
+
+  .next-label {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+  }
+
+  .next-headline {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 32px;
+    color: var(--text-heading);
+  }
+
+  .next-subline {
+    margin: 12px 0 0;
+    font-size: 15px;
+    color: var(--text-body);
+  }
+
+  @media (max-width: 767px) {
+    .timeline-columns {
+      display: none;
+    }
+
+    .timeline-row {
+      grid-template-columns: 36px minmax(0, 1fr);
+      column-gap: 20px;
+    }
+
+    .timeline-axis {
+      grid-column: 1;
+    }
+
+    .timeline-row[data-side='left'] .timeline-entry,
+    .timeline-row[data-side='right'] .timeline-entry {
+      grid-column: 2;
+      text-align: left;
+      padding: 4px 0 48px;
+    }
+
+    .timeline-row[data-side='left'] .entry-line {
+      margin-left: 0;
+    }
+
+    .timeline-next {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .next-dash {
+      margin-left: 18px;
+      height: 64px;
+    }
+
+    .next-dots,
+    .next-label,
+    .next-headline,
+    .next-subline {
+      padding-left: 56px;
+    }
+
+    .next-headline {
+      font-size: 26px;
+    }
+  }
+</style>

@@ -1,0 +1,117 @@
+---
+import AsciiLetter from './AsciiLetter.astro';
+import { summit } from '../data/profile';
+---
+
+<section id={summit.id} class="section-border summit-section">
+  <div class="container summit-grid">
+    <AsciiLetter />
+
+    <div class="summit-contact">
+      <p class="camp-label">{summit.camp}</p>
+      <h2 class="summit-heading">{summit.heading}</h2>
+      <p class="summit-note">{summit.note}</p>
+
+      <dl class="contact-list">
+        {summit.contacts.map((item) => (
+          <>
+            <dt class="contact-label">{item.label}</dt>
+            <dd class="contact-value">
+              {item.href ? (
+                <a
+                  href={item.href}
+                  target={item.external ? '_blank' : undefined}
+                  rel={item.external ? 'noopener noreferrer' : undefined}
+                >
+                  {item.text}
+                </a>
+              ) : (
+                <span class="contact-plain">{item.text}</span>
+              )}
+            </dd>
+          </>
+        ))}
+      </dl>
+    </div>
+  </div>
+
+  <footer class="summit-footer">
+    <p class="summit-colophon">{summit.colophon}</p>
+  </footer>
+</section>
+
+<style>
+  .summit-section {
+    background: var(--panel);
+  }
+
+  .summit-grid {
+    padding-top: 104px;
+    padding-bottom: 104px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .summit-contact {
+    flex: 1 1 360px;
+    min-width: 0;
+  }
+
+  .summit-heading {
+    margin: 0 0 16px;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(44px, 5vw, 68px);
+    line-height: 1;
+    color: var(--text-heading);
+  }
+
+  .summit-note {
+    margin: 0 0 36px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+  }
+
+  .contact-list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    row-gap: 16px;
+    column-gap: 20px;
+    font-size: 16px;
+  }
+
+  .contact-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+    padding-top: 4px;
+  }
+
+  .contact-value {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-plain {
+    color: var(--text-strong);
+  }
+
+  .summit-footer {
+    padding: 0 var(--gutter) 48px;
+    text-align: center;
+  }
+
+  .summit-colophon {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--text-muted);
+  }
+</style>

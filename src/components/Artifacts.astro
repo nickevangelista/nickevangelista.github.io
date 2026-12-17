@@ -1,0 +1,121 @@
+---
+import { artifacts } from '../data/profile';
+---
+
+<section id={artifacts.id} class="section-border">
+  <div class="container artifacts-inner">
+    <p class="camp-label">{artifacts.camp}</p>
+    <h2 class="artifacts-heading">{artifacts.heading}</h2>
+
+    <div class="artifacts-grid">
+      {artifacts.items.map((item) => (
+        <article class="artifact-card">
+          <div class="artifact-meta">
+            <span>
+              {item.numeral} · {item.kind}
+            </span>
+            <span>{item.status}</span>
+          </div>
+          <p class="artifact-figure">{item.figure}</p>
+          <p class="artifact-caption">{item.caption}</p>
+          <h3 class="artifact-title">{item.title}</h3>
+          <p class="artifact-stack">{item.stack}</p>
+          <p class="artifact-desc">{item.description}</p>
+          <a
+            class="artifact-link"
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {item.linkLabel}
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .artifacts-inner {
+    padding-top: 104px;
+    padding-bottom: 104px;
+  }
+
+  .artifacts-heading {
+    margin: 0 0 56px;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(40px, 4.6vw, 60px);
+    color: var(--text-heading);
+  }
+
+  .artifacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 24px;
+  }
+
+  .artifact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  .artifact-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+  }
+
+  .artifact-figure {
+    margin: 12px 0 0;
+    font-family: var(--font-serif);
+    font-size: 56px;
+    line-height: 1;
+    color: var(--text-figure);
+  }
+
+  .artifact-caption {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .artifact-title {
+    margin: 14px 0 0;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 28px;
+    line-height: 1.15;
+    color: var(--text-heading);
+  }
+
+  .artifact-stack {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--text-stack);
+  }
+
+  .artifact-desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    flex-grow: 1;
+  }
+
+  .artifact-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+</style>

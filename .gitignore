@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+reference/
+google/
+direcoes-visuais-codex.html
+Portf*lio*Claude.html
+

@@ -1,0 +1,41 @@
+---
+import { summit } from '../data/profile';
+import { letterText } from '../scripts/typewriter';
+
+const initialFrame = letterText(0, false);
+---
+
+<div
+  class="letter-wrap"
+  data-letter-wrap
+  role="img"
+  aria-label={summit.letterAriaLabel}
+>
+  <pre class="letter-pre" data-letter-pre aria-hidden="true">{initialFrame}</pre>
+</div>
+
+<script>
+  import { initLetterTypewriter } from '../scripts/typewriter';
+
+  const wrap = document.querySelector<HTMLElement>('[data-letter-wrap]');
+  const pre = document.querySelector<HTMLPreElement>('[data-letter-pre]');
+  if (wrap && pre) {
+    initLetterTypewriter(wrap, pre);
+  }
+</script>
+
+<style>
+  .letter-wrap {
+    flex: 1 1 480px;
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .letter-pre {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(10px, 1.05vw, 14px);
+    line-height: 1.45;
+    color: var(--text-body);
+  }
+</style>

@@ -1,0 +1,183 @@
+---
+import { about } from '../data/profile';
+---
+
+<section id={about.id} class="section-border">
+  <div class="container about-grid">
+    <div class="about-copy">
+      <p class="camp-label">{about.camp}</p>
+      <h2 class="about-heading">{about.heading}</h2>
+      {about.paragraphs.map((text, index) => (
+        <p class={index === 0 ? 'about-para about-para-first' : 'about-para'}>
+          {text}
+        </p>
+      ))}
+      <p class="about-meta about-meta-first">
+        {about.studying.label}<span class="about-meta-value"
+          >{about.studying.value}</span
+        >
+      </p>
+      <p class="about-meta">
+        {about.drawnTo.label}<span class="about-meta-value"
+          >{about.drawnTo.value}</span
+        >
+      </p>
+    </div>
+
+    <div class="about-aside">
+      <ul class="facet-list">
+        {about.facets.map((facet) => (
+          <li class="facet-item">
+            <span aria-hidden="true" class="facet-glyph">{facet.glyph}</span>
+            <span class="facet-key">{facet.key}</span>
+            <span class="facet-value">{facet.value}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div>
+        <p class="lang-heading">{about.languagesHeading}</p>
+        {about.languages.map((lang) => (
+          <div class="lang-row">
+            <span class="lang-name">{lang.name}</span>
+            <span
+              aria-hidden="true"
+              class={lang.muted ? 'lang-bar lang-bar-muted' : 'lang-bar'}
+            >
+              {lang.bar}
+            </span>
+            <span class="lang-level">{lang.level}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    padding-top: 104px;
+    padding-bottom: 104px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 72px;
+  }
+
+  .about-copy {
+    flex: 999 1 520px;
+    min-width: 0;
+  }
+
+  .about-heading {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: clamp(40px, 4.6vw, 60px);
+    line-height: 1.05;
+    color: var(--text-heading);
+  }
+
+  .about-para {
+    margin: 20px 0 0;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  .about-para-first {
+    margin-top: 32px;
+  }
+
+  .about-meta {
+    margin: 12px 0 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text-muted);
+  }
+
+  .about-meta-first {
+    margin-top: 32px;
+  }
+
+  .about-meta-value {
+    color: var(--text-strong);
+  }
+
+  .about-aside {
+    flex: 1 1 360px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .facet-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .facet-item {
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .facet-glyph {
+    flex: 0 0 20px;
+    font-size: 16px;
+    color: var(--text-heading);
+  }
+
+  .facet-key {
+    flex: 0 0 96px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+  }
+
+  .facet-value {
+    font-size: 16px;
+    color: var(--text-strong);
+  }
+
+  .lang-heading {
+    margin: 0 0 16px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--text-muted);
+  }
+
+  .lang-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    align-items: baseline;
+    padding: 6px 0;
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+
+  .lang-name {
+    flex: 0 0 104px;
+    color: var(--text-strong);
+  }
+
+  .lang-bar {
+    color: var(--text-strong);
+    white-space: pre;
+  }
+
+  .lang-bar-muted {
+    color: var(--text-bar-muted);
+  }
+
+  .lang-level {
+    color: var(--text-muted);
+  }
+</style>
