@@ -3,6 +3,11 @@ export interface NavItem {
   href: string;
 }
 
+export interface HeroLink {
+  label: string;
+  href: string;
+}
+
 export interface Facet {
   glyph: string;
   key: string;
@@ -26,17 +31,32 @@ export interface TimelineStep {
   line: string;
 }
 
-export interface Artifact {
-  numeral: string;
+export interface LeadProject {
   kind: string;
-  status: string;
+  title: string;
+  line: string;
+  contributionsHeading: string;
+  contributions: string[];
+  stack: string;
+  href: string;
+  linkLabel: string;
+  credit: string;
+}
+
+export interface SecondaryProject {
+  kind: string;
   figure: string;
   caption: string;
   title: string;
-  stack: string;
   description: string;
+  stack: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+export interface AlsoItem {
+  text: string;
   href: string;
-  linkLabel: string;
 }
 
 export interface ContactItem {
@@ -51,15 +71,14 @@ function progressBar(filled: number): string {
 }
 
 export const site = {
-  title: 'Nícolas Evangelista — Fullstack & AI Engineer',
+  title: 'Nícolas Evangelista — AI & Full-stack Engineer',
   description:
-    'Nícolas Evangelista — Computer Engineering student, fullstack developer and AI engineer. Research in GPU-accelerated medical imaging.',
+    'AI and full-stack engineer. I build search APIs and MCP servers that let AI agents use public knowledge, and research GPU-accelerated medical imaging.',
   name: 'Nícolas Evangelista',
-  subtitle: 'Computer Engineering · AI · Fullstack',
   nav: [
-    { label: 'About', href: '#about' },
+    { label: 'Work', href: '#work' },
     { label: 'Journey', href: '#path' },
-    { label: 'Work', href: '#artifacts' },
+    { label: 'About', href: '#about' },
     { label: 'Contact', href: '#summit' },
     { label: 'Résumé', href: '/resume.pdf' },
   ] satisfies NavItem[],
@@ -69,44 +88,73 @@ export const hero = {
   ariaLabel: 'Base',
   mountainAriaLabel:
     'Mount Fuji drawn in ASCII characters, a dotted trail climbing to the summit',
+  headline:
+    'I make knowledge usable by AI, from public search APIs down to GPU kernels.',
+  supporting:
+    'AI and full-stack engineer on the Climate Insights Directory, working in English with teams in the US, the UK, Uruguay and Thailand.',
+  links: [
+    { label: 'See the work', href: '#work' },
+    { label: 'Résumé', href: '/resume.pdf' },
+  ] satisfies HeroLink[],
   altitude: 'Alt. 0 m · Base',
   scrollPrompt: 'Scroll to begin the ascent ↓',
-  scrollHref: '#about',
+  scrollHref: '#work',
   availability: 'Guaíba, Brazil · UTC−3',
 };
 
-export const about = {
-  id: 'about',
+export const artifacts = {
+  id: 'work',
   camp: 'CAMP I · 1,000 M',
-  heading: 'Who walks this path',
-  paragraphs: [
-    'I am a fifth-semester Computer Engineering student at the State University of Rio Grande do Sul (UERGS), a fullstack developer and AI engineer at Infinilabs, an undergraduate researcher in GPU-accelerated medical imaging, and a monitor for students with disabilities.',
-    'What ties it together is study. I spend my time at the frontier of AI — reading papers, taking models apart, and learning machine learning from first principles — and then I build with what I learn, down to the GPU kernel.',
-  ],
-  studying: {
-    label: 'Currently studying — ',
-    value:
-      'CUDA & GPU kernels · RAG and small language models · agent observability · ML fundamentals',
-  },
-  drawnTo: {
-    label: 'Also drawn to — ',
-    value:
-      'computer architecture · high-performance computing · open source · competitive programming · medicine · geopolitics · Linux & vim',
-  },
-  facets: [
-    { glyph: '◇', key: 'STUDENT', value: 'Computer Engineering · UERGS' },
-    { glyph: '○', key: 'RESEARCHER', value: 'GPU-accelerated medical imaging' },
-    { glyph: '△', key: 'MONITOR', value: 'Students with disabilities · UERGS' },
-    { glyph: '□', key: 'ENGINEER', value: 'Fullstack & AI · Infinilabs' },
-  ] satisfies Facet[],
-  languagesHeading: 'LANGUAGES',
-  languages: [
-    { name: 'Portuguese', bar: progressBar(10), level: 'Native', muted: false },
-    { name: 'English', bar: progressBar(8), level: 'Advanced', muted: false },
-    { name: 'Spanish', bar: progressBar(6), level: 'Intermediate', muted: false },
-    { name: 'German', bar: '[·---------]', level: 'Next on the path', muted: true },
-    { name: 'French', bar: '[·---------]', level: 'Next on the path', muted: true },
-  ] satisfies Language[],
+  heading: "What I've built",
+  lead: {
+    kind: 'PROFESSIONAL · LIVE',
+    title: 'Climate Insights Directory',
+    line: 'A public library of climate research from civil society, built so that both people and AI agents can find it and cite it.',
+    contributionsHeading: 'What I did',
+    contributions: [
+      'Recommended the architecture the client approved: Astro, Strapi and PostgreSQL.',
+      'Built the public search API and the MCP server that let AI agents query the library directly.',
+      'Built the search itself: advanced filters, a geography tree, and regions that include their member countries.',
+      'Run technical conversations with the client in English.',
+    ],
+    stack: 'Astro · Strapi · PostgreSQL · TypeScript · MCP',
+    href: 'https://climateinsightsdirectory.org',
+    linkLabel: 'Visit the site ↗',
+    credit: 'Built with the team at Infinilabs.',
+  } satisfies LeadProject,
+  secondary: [
+    {
+      kind: 'RESEARCH',
+      figure: '3.1×',
+      caption: 'faster than the PyTorch baseline',
+      title: 'GPU Medical Imaging Engine',
+      description:
+        'A native C++ inference engine with my own CUDA kernels for image enhancement. It cut latency from 13.4 ms to 4.3 ms per image on a laptop GPU.',
+      stack: 'C++17 · CUDA · LibTorch',
+    },
+    {
+      kind: 'OPEN SOURCE',
+      figure: '3B',
+      caption: 'parameters, running fully offline',
+      title: 'Physics Teacher',
+      description:
+        'A small language model I fine-tuned to teach physics in Portuguese, with retrieval over textbooks so its answers come from the reference material.',
+      stack: 'Qwen 2.5 · QLoRA · LlamaIndex · ChromaDB',
+      href: 'https://github.com/nickevangelista/physics-teacher-slm',
+      linkLabel: 'Source on GitHub ↗',
+    },
+  ] satisfies SecondaryProject[],
+  alsoLabel: 'Also',
+  also: [
+    {
+      text: 'AI Council, a Go CLI where several AI agents vote on the best answer',
+      href: 'https://github.com/nickevangelista/aicouncil-cli',
+    },
+    {
+      text: '32-bit MIPS processor in VHDL with a custom store-and-add instruction, built with Lorenzo Schaffer',
+      href: 'https://github.com/nickevangelista/trabalho-org-mips',
+    },
+  ] satisfies AlsoItem[],
 };
 
 export const journey = {
@@ -119,39 +167,48 @@ export const journey = {
   steps: [
     {
       side: 'left',
-      glyph: '◇',
-      date: '2012 – 2023',
-      kind: 'STUDY',
-      title: 'Secondary education',
+      glyph: '△',
+      date: '2023',
+      kind: 'TEACHING',
+      title: 'Math tutor',
       place: 'Instituto Educacional Dimensão · Guaíba',
-      line: 'Where the teaching started: I tutored fellow students in math throughout secondary school.',
+      line: 'In my last year of high school I taught math classes to other students and helped my teacher write the exams.',
     },
     {
       side: 'left',
       glyph: '◇',
-      date: '2024 – NOW',
+      date: 'MAR 2024 – NOW',
       kind: 'STUDY',
       title: 'Computer Engineering',
-      place: 'UERGS · Guaíba, RS',
-      line: "Bachelor's degree, now in the fifth semester. Took 3rd place at the UERGS Hackathon in my first year.",
+      place: 'UERGS · State University of Rio Grande do Sul',
+      line: 'Six semesters done, from digital circuits and computer architecture to data structures and systems programming.',
+    },
+    {
+      side: 'left',
+      glyph: '✦',
+      date: '2024',
+      kind: 'MILESTONE',
+      title: '3rd place, UERGS Hackathon',
+      place: 'STREE',
+      line: 'Designed STREE, a running app in the spirit of Strava where the distance you run helps plant trees.',
     },
     {
       side: 'left',
       glyph: '△',
       date: 'APR 2025 – NOW',
       kind: 'TEACHING',
-      title: 'ACD Student Monitor',
+      title: 'Monitor for students with disabilities',
       place: 'UERGS',
-      line: 'One-on-one academic support for students with disabilities across every subject of the Computer Engineering course, working with faculty on accessibility.',
+      line: 'One-on-one support across every subject of the Computer Engineering course, working with faculty on accessibility.',
     },
     {
       side: 'right',
       glyph: '□',
       date: 'FEB 2026 – NOW',
       kind: 'WORK',
-      title: 'Fullstack Developer & AI Engineer',
-      place: 'Infinilabs · intern',
-      line: 'Full-stack features in Laravel, React, Inertia.js and TypeScript, on PostgreSQL and Docker with Pest tests. Researched and presented internally on RAG, LLMs, SLMs and agent observability; met national and international clients.',
+      title: 'Full-stack & AI Engineer, intern',
+      place: 'Infinilabs',
+      line: 'Started by building contracts with digital signatures for a sports travel agency. Now I work on the architecture, search and AI access of the Climate Insights Directory, and give internal talks on RAG, small language models and agent observability.',
     },
     {
       side: 'left',
@@ -159,17 +216,17 @@ export const journey = {
       date: 'APR 2026 – NOW',
       kind: 'RESEARCH',
       title: 'Undergraduate research',
-      place: 'UERGS · Iniciação Científica',
-      line: 'GPU-accelerated diagnosis from medical images, in C++ and CUDA. It started with pneumonia in chest X-rays; the next pathology is still open.',
+      place: 'UERGS',
+      line: 'Began with GPU-accelerated X-ray diagnosis. Now moving to brain tumours in MRI, first in 2D and then in 3D, asking whether segmenting the tumour first makes classification more accurate.',
     },
     {
       side: 'left',
       glyph: '✦',
       date: 'NOV 2026',
       kind: 'MILESTONE',
-      title: '2nd place — UERGS Hackathon',
-      place: 'UERGS',
-      line: 'Back on the podium two years after placing 3rd as a freshman — one step higher.',
+      title: '2nd place, UERGS Hackathon',
+      place: 'All engineering courses',
+      line: 'Two years after third place, one step higher.',
     },
   ] satisfies TimelineStep[],
   next: {
@@ -177,55 +234,40 @@ export const journey = {
     label: '2027 · NEXT',
     headline: 'The path continues.',
     subline:
-      'Fullstack products and AI systems — and the GPU-level engineering underneath them.',
+      'Next: 3D brain imaging, and AI systems that show their sources.',
   },
 };
 
-export const artifacts = {
-  id: 'artifacts',
+export const about = {
+  id: 'about',
   camp: 'CAMP III · 3,200 M',
-  heading: 'Artifacts found on the way',
-  items: [
-    {
-      numeral: 'I',
-      kind: 'RESEARCH',
-      status: 'IN PROGRESS',
-      figure: '3.1×',
-      caption: 'faster than the PyTorch baseline',
-      title: 'GPU Medical Imaging Engine',
-      stack: 'C++17 · CUDA · LibTorch · OpenCV',
-      description:
-        'A native inference engine for diagnosis from medical images. Custom CUDA kernels for CLAHE and bilateral filtering feed a ResNet-18, cutting latency from 13.4 ms to 4.3 ms per image — 232 images per second on a laptop GPU.',
-      href: 'https://github.com/nickevangelista',
-      linkLabel: 'SOURCE ON GITHUB ↗',
-    },
-    {
-      numeral: 'II',
-      kind: 'OPEN SOURCE',
-      status: 'SHIPPED',
-      figure: '3 → 1',
-      caption: 'agents in, one elected answer out',
-      title: 'AI Council',
-      stack: 'Go · goroutines · multi-agent',
-      description:
-        'A CLI that sends one prompt to Gemini, GitHub Copilot and Kiro in parallel, then has every agent anonymously score each answer on accuracy, clarity, completeness, practicality and concision to elect the best one.',
-      href: 'https://github.com/nickevangelista',
-      linkLabel: 'SOURCE ON GITHUB ↗',
-    },
-    {
-      numeral: 'III',
-      kind: 'HARDWARE',
-      status: 'SHIPPED',
-      figure: '1 cycle',
-      caption: 'store and add, fused',
-      title: '32-bit MIPS Processor',
-      stack: 'VHDL · Vivado',
-      description:
-        'A simplified MIPS architecture extended with SADD, a new instruction that fuses a memory store and an addition into a single cycle, cutting instruction count on common memory-arithmetic patterns.',
-      href: 'https://github.com/nickevangelista',
-      linkLabel: 'SOURCE ON GITHUB ↗',
-    },
-  ] satisfies Artifact[],
+  heading: 'Who walks this path',
+  paragraphs: [
+    "I'm a Computer Engineering student in southern Brazil who works as an AI and full-stack engineer, researches medical imaging, and supports students with disabilities at my university.",
+    'I like the whole depth of the problem. Some weeks that means talking an architecture through with a client in English. Others it means writing a CUDA kernel, or explaining the same circuit three different ways until it clicks for someone.',
+  ],
+  studying: {
+    label: 'Currently studying — ',
+    value:
+      'brain MRI segmentation · small language models · agent observability · GPU programming',
+  },
+  away: 'Away from the keyboard: running the mile and the 5K, guitar and piano, writing horror stories.',
+  certificate:
+    'Certified: BluePex Cybersecurity Framework Professional, 2026',
+  facets: [
+    { glyph: '◇', key: 'STUDENT', value: 'Computer Engineering · UERGS' },
+    { glyph: '○', key: 'RESEARCHER', value: 'Medical imaging · brain MRI' },
+    { glyph: '△', key: 'MONITOR', value: 'Students with disabilities · UERGS' },
+    { glyph: '□', key: 'ENGINEER', value: 'Full-stack & AI · Infinilabs' },
+  ] satisfies Facet[],
+  languagesHeading: 'LANGUAGES',
+  languages: [
+    { name: 'Portuguese', bar: progressBar(10), level: 'Native', muted: false },
+    { name: 'English', bar: progressBar(8), level: 'Advanced', muted: false },
+    { name: 'Spanish', bar: progressBar(6), level: 'Intermediate', muted: false },
+    { name: 'German', bar: '[·---------]', level: 'Next on the path', muted: true },
+    { name: 'French', bar: '[·---------]', level: 'Next on the path', muted: true },
+  ] satisfies Language[],
 };
 
 export const summit = {

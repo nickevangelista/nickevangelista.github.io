@@ -5,12 +5,13 @@ from pathlib import Path
 random.seed(11)
 W, H = 150, 30
 c = W // 2
-tw, bw = 5, 73
+bw = 73
 G = {k: [[' '] * W for _ in range(H)] for k in ('snow', 'rock', 'path', 'edge')}
 
 
 def hw(r):
-    return tw + (bw - tw) * (r / (H - 1)) ** 1.7
+    t = r / (H - 1)
+    return 0.92 * r + (bw - 0.92 * (H - 1)) * (t ** 2.3)
 
 
 def snowline(x):
@@ -34,23 +35,25 @@ for r in range(H):
     for x in range(L, R + 1):
         s = r < snowline(x)
         lay = G['snow' if s else 'rock']
+        if r == 0:
+            continue
         if x == L:
             G['edge'][r][x] = '/'
             continue
         if x == R:
             G['edge'][r][x] = '\\'
             continue
-        if r == 0:
-            lay[r][x] = '_'
-            continue
         f = (x - c) / max(w, 1)
-        gully = any(abs(f - g) * w < 0.6 for g in gullies) and r > 2
+        gully = any(abs(f - g) * w < 0.55 for g in gullies) and r > 4
         if s:
-            if gully and r > 4:
+            if gully and r > 9 and abs(f - 0) > 0.15:
                 ch = ' '
+            elif r <= 6:
+                n = random.random()
+                ch = '%' if n < 0.42 else ':' if n < 0.86 else '.'
             else:
                 n = random.random()
-                ch = ':' if n < 0.42 else '%' if n < 0.6 else '.' if n < 0.85 else ' '
+                ch = ':' if n < 0.46 else '%' if n < 0.70 else '.' if n < 0.92 else ' '
                 if snowline(x) - r < 1.3:
                     ch = "'" if n < 0.5 else '.'
         else:
@@ -91,7 +94,7 @@ while r > 1:
             r -= 1
 
 G['path'][0][c] = '*'
-for k in ('snow', 'rock'):
+for k in ('snow', 'rock', 'edge'):
     G[k][0][c] = ' '
 ground = ''.join(random.choice('_ _  .  __ -  ') for _ in range(W))
 

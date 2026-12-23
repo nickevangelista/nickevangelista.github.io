@@ -1,5 +1,7 @@
 ---
 import { artifacts } from '../data/profile';
+
+const { lead, secondary, also, alsoLabel } = artifacts;
 ---
 
 <section id={artifacts.id} class="section-border">
@@ -7,30 +9,76 @@ import { artifacts } from '../data/profile';
     <p class="camp-label">{artifacts.camp}</p>
     <h2 class="artifacts-heading">{artifacts.heading}</h2>
 
-    <div class="artifacts-grid">
-      {artifacts.items.map((item) => (
-        <article class="artifact-card">
-          <div class="artifact-meta">
-            <span>
-              {item.numeral} · {item.kind}
-            </span>
-            <span>{item.status}</span>
-          </div>
-          <p class="artifact-figure">{item.figure}</p>
-          <p class="artifact-caption">{item.caption}</p>
-          <h3 class="artifact-title">{item.title}</h3>
-          <p class="artifact-stack">{item.stack}</p>
-          <p class="artifact-desc">{item.description}</p>
-          <a
-            class="artifact-link"
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {item.linkLabel}
-          </a>
-        </article>
-      ))}
+    <article class="lead-card">
+      <p class="artifact-kind lead-kind">{lead.kind}</p>
+      <h3 class="lead-title">{lead.title}</h3>
+      <p class="lead-line">{lead.line}</p>
+
+      <div class="lead-contributions">
+        <p class="lead-contributions-heading">{lead.contributionsHeading}</p>
+        <ul class="lead-list">
+          {lead.contributions.map((point) => <li>{point}</li>)}
+        </ul>
+      </div>
+
+      <p class="artifact-stack lead-stack">{lead.stack}</p>
+
+      <div class="lead-footer">
+        <a
+          class="artifact-link lead-link"
+          href={lead.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {lead.linkLabel}
+        </a>
+        <p class="lead-credit">{lead.credit}</p>
+      </div>
+    </article>
+
+    <div class="secondary-grid">
+      {
+        secondary.map((item) => (
+          <article class="artifact-card">
+            <p class="artifact-kind">{item.kind}</p>
+            <p class="artifact-figure">{item.figure}</p>
+            <p class="artifact-caption">{item.caption}</p>
+            <h3 class="artifact-title">{item.title}</h3>
+            <p class="artifact-stack">{item.stack}</p>
+            <p class="artifact-desc">{item.description}</p>
+            {item.href && item.linkLabel && (
+              <a
+                class="artifact-link"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.linkLabel}
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="also-row">
+      <p class="also-label">{alsoLabel}</p>
+      <ul class="also-list">
+        {
+          also.map((item) => (
+            <li>
+              <a
+                class="also-link"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </div>
 </section>
@@ -49,9 +97,99 @@ import { artifacts } from '../data/profile';
     color: var(--text-heading);
   }
 
-  .artifacts-grid {
+  .artifact-kind {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--text-muted);
+  }
+
+  .lead-card {
+    padding: clamp(28px, 4.2vw, 48px);
+    border: 1px solid var(--line-timeline);
+    background: var(--panel);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .lead-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(32px, 3.6vw, 46px);
+    line-height: 1.08;
+    color: var(--text-figure);
+  }
+
+  .lead-line {
+    margin: 0;
+    max-width: 64ch;
+    font-size: clamp(17px, 1.3vw, 19px);
+    line-height: 1.65;
+    color: var(--text-strong);
+  }
+
+  .lead-contributions {
+    margin-top: 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .lead-contributions-heading {
+    margin: 0 0 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .lead-list {
+    margin: 0;
+    padding-left: 18px;
+    max-width: 66ch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text-body);
+  }
+
+  .lead-list li::marker {
+    color: var(--text-muted);
+  }
+
+  .lead-stack {
+    margin-top: 4px;
+  }
+
+  .lead-footer {
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px 24px;
+  }
+
+  .lead-link {
+    color: var(--text-bright);
+  }
+
+  .lead-credit {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .secondary-grid {
+    margin-top: 24px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
   }
 
@@ -64,18 +202,8 @@ import { artifacts } from '../data/profile';
     background: var(--panel);
   }
 
-  .artifact-meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.2em;
-    color: var(--text-muted);
-  }
-
   .artifact-figure {
-    margin: 12px 0 0;
+    margin: 8px 0 0;
     font-family: var(--font-serif);
     font-size: 56px;
     line-height: 1;
@@ -90,7 +218,7 @@ import { artifacts } from '../data/profile';
   }
 
   .artifact-title {
-    margin: 14px 0 0;
+    margin: 12px 0 0;
     font-family: var(--font-serif);
     font-weight: 500;
     font-size: 28px;
@@ -117,5 +245,109 @@ import { artifacts } from '../data/profile';
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .also-row {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px 32px;
+  }
+
+  .also-label {
+    margin: 0;
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .also-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 32px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .also-link {
+    color: var(--text-body);
+    text-decoration: underline;
+    text-decoration-color: var(--line-node);
+    text-underline-offset: 4px;
+  }
+
+  .also-link:hover {
+    color: var(--text-hover);
+    text-decoration-color: var(--text-hover);
+  }
+
+  @media (min-width: 900px) {
+    .lead-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-rows: auto auto auto 1fr auto;
+      row-gap: 18px;
+      column-gap: clamp(24px, 3vw, 36px);
+    }
+
+    .lead-kind {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .lead-title {
+      grid-column: 1;
+      grid-row: 2;
+    }
+
+    .lead-line {
+      grid-column: 1;
+      grid-row: 3;
+    }
+
+    .lead-stack {
+      grid-column: 1;
+      grid-row: 4;
+      align-self: end;
+      margin-top: 8px;
+    }
+
+    .lead-contributions {
+      grid-column: 2;
+      grid-row: 1 / 5;
+      margin-top: 0;
+      padding-top: 0;
+      padding-left: clamp(24px, 3vw, 36px);
+      border-top: none;
+      border-left: 1px solid var(--line);
+    }
+
+    .lead-footer {
+      grid-column: 1 / -1;
+      grid-row: 5;
+      margin-top: 8px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .secondary-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .artifact-card {
+      padding: 24px;
+    }
   }
 </style>

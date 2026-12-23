@@ -17,11 +17,8 @@ import { about } from '../data/profile';
           >{about.studying.value}</span
         >
       </p>
-      <p class="about-meta">
-        {about.drawnTo.label}<span class="about-meta-value"
-          >{about.drawnTo.value}</span
-        >
-      </p>
+      <p class="about-away">{about.away}</p>
+      <p class="about-cert">{about.certificate}</p>
     </div>
 
     <div class="about-aside">
@@ -60,11 +57,11 @@ import { about } from '../data/profile';
     padding-bottom: 104px;
     display: flex;
     flex-wrap: wrap;
-    gap: 72px;
+    gap: 56px;
   }
 
   .about-copy {
-    flex: 999 1 520px;
+    flex: 999 1 500px;
     min-width: 0;
   }
 
@@ -103,8 +100,23 @@ import { about } from '../data/profile';
     color: var(--text-strong);
   }
 
+  .about-away {
+    margin: 16px 0 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-body);
+  }
+
+  .about-cert {
+    margin: 14px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text-muted);
+  }
+
   .about-aside {
-    flex: 1 1 360px;
+    flex: 1 1 430px;
     min-width: 0;
     display: flex;
     flex-direction: column;
@@ -120,28 +132,28 @@ import { about } from '../data/profile';
 
   .facet-item {
     display: flex;
-    gap: 18px;
+    gap: 14px;
     align-items: baseline;
     padding: 16px 0;
     border-bottom: 1px solid var(--line);
   }
 
   .facet-glyph {
-    flex: 0 0 20px;
+    flex: 0 0 16px;
     font-size: 16px;
     color: var(--text-heading);
   }
 
   .facet-key {
-    flex: 0 0 96px;
+    flex: 0 0 88px;
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.16em;
     color: var(--text-muted);
   }
 
   .facet-value {
-    font-size: 16px;
+    font-size: 15px;
     color: var(--text-strong);
   }
 
